@@ -22,6 +22,22 @@ Asegúrese de tener instalado:
 - [Git](https://git-scm.com/)
 
 ### 2. Clonar el Repositorio
-```bash
+```
 git clone [https://github.com/julianel5/vivero-backend.git](https://github.com/julianel5/vivero-backend.git)
 cd vivero-backend
+```
+### 3. Instalar Dependencias
+```
+npm install
+```
+### 4. Ejecutar la Aplicación
+```
+node app.js
+```
+
+### 5. El servidor se iniciará en: http://localhost:3000
+
+### 6. 🔑 Credenciales de Acceso (Prueba)
+Al iniciar el sistema por primera vez, se crea un administrador por defecto para facilitar la evaluación:
+Usuario: admin
+Contraseña: 123
