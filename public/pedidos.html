@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Pedidos y Ventas - Vivero</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="crud-container">
+        <header>
+            <a href="menu.html">⬅ Volver al Menú</a>
+            <h1>Gestión de Pedidos</h1>
+        </header>
+
+        <section class="form-section">
+            <h2>Registrar Nueva Venta</h2>
+            <form id="pedidoForm">
+                <label>Seleccionar Cliente:</label>
+                <select id="selectCliente" required>
+                    <option value="">Cargando clientes...</option>
+                </select>
+
+                <label>Seleccionar Planta:</label>
+                <select id="selectPlanta" required>
+                    <option value="">Cargando inventario...</option>
+                </select>
+
+                <input type="number" id="cantidad" placeholder="Cantidad" min="1" value="1" required>
+                <input type="number" id="total" placeholder="Total $" step="0.01" readonly>
+                
+                <button type="submit">Registrar Pedido</button>
+            </form>
+        </section>
+
+        <section class="table-section">
+            <h2>Historial de Ventas</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Cliente</th>
+                        <th>Planta</th>
+                        <th>Cant.</th>
+                        <th>Total</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaPedidos">
+                    </tbody>
+            </table>
+        </section>
+    </div>
+    <script src="pedidos.js"></script>
+</body>
+</html>

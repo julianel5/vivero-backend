@@ -1,0 +1,87 @@
+body {
+    font-family: Arial;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #e0f2f1; 
+}
+
+.login-container { 
+    background: white;
+    padding: 2rem; border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    width: 300px; 
+}
+
+input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; box-sizing: border-box; }
+
+button { width: 100%; padding: 10px; background: #2e7d32; color: white; border: none; cursor: pointer; }
+
+.error { color: red; font-size: 0.8rem; margin-top: 10px; text-align: center; }
+
+/* Estilos para el Menú */
+.menu-container { max-width: 800px; width: 90%; text-align: center; }
+header { margin-bottom: 30px; color: #2e7d32; }
+
+.grid-menu { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); 
+    gap: 20px; 
+}
+
+.menu-card { 
+    background: white; 
+    padding: 20px; 
+    text-decoration: none; 
+    color: #333; 
+    border-radius: 12px; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+    transition: transform 0.2s; 
+}
+
+.menu-card:hover { transform: translateY(-5px); background: #f1f8e9; }
+.menu-card .icon { font-size: 40px; margin-bottom: 10px; }
+.menu-card h3 { margin: 10px 0; color: #1b5e20; }
+
+.btn-logout { 
+    margin-top: 40px; 
+    padding: 10px 20px; 
+    background: #c62828; 
+    color: white; 
+    border: none; 
+    border-radius: 5px; 
+    cursor: pointer; 
+}
+
+
+.crud-container { max-width: 900px; margin: 20px auto; background: white; padding: 20px; border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+th { background-color: #2e7d32; color: white; }
+.form-section { background: #f9f9f9; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
+
+.registro-link {
+    margin-top: 20px;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+    font-size: 0.9rem;
+}
+
+.registro-link p {
+    margin-bottom: 5px;
+    color: #666;
+}
+
+.btn-secundario {
+    display: inline-block;
+    color: #2e7d32;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.btn-secundario:hover {
+    color: #1b5e20;
+    text-decoration: underline;
+}

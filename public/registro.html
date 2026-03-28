@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de Cliente - Vivero</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="login-container">
+        <form id="registroForm">
+            <h2>Crear Cuenta</h2>
+            <p>Únete a nuestra comunidad de plantas</p>
+            
+            <input type="text" id="reg_nombre" placeholder="Nombre Completo" required>
+            <input type="email" id="reg_correo" placeholder="Correo Electrónico" required>
+            <input type="password" id="reg_pass" placeholder="Crea una Contraseña" required>
+            <input type="text" id="reg_tel" placeholder="Teléfono (Opcional)">
+            
+            <button type="submit">Registrarse</button>
+            <div id="mensaje" style="margin-top: 10px; font-size: 0.9rem;"></div>
+            <p><a href="index.html">¿Ya tienes cuenta? Inicia sesión aquí</a></p>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('registroForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const mensajeDiv = document.getElementById('mensaje');
+            
+            const datos = {
+                nombre_completo: document.getElementById('reg_nombre').value,
+                correo: document.getElementById('reg_correo').value,
+                password: document.getElementById('reg_pass').value,
+                telefono: document.getElementById('reg_tel').value
+            };
+
+            try {
+                // Enviamos los datos a una ruta especial de registro
+                const res = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(datos)
+                });
+
+                const resultado = await res.json();
+
+                if (res.ok) {
+                    mensajeDiv.style.color = "green";
+                    mensajeDiv.textContent = "¡Registro exitoso! Redirigiendo...";
+                    setTimeout(() => window.location.href = 'index.html', 2000);
+                } else {
+                    mensajeDiv.style.color = "red";
+                    mensajeDiv.textContent = resultado.mensaje || "Error al registrar";
+                }
+            } catch (error) {
+                mensajeDiv.textContent = "Error de conexión";
+            }
+        });
+    </script>
+</body>
+</html>

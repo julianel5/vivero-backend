@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de Clientes - Vivero</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="crud-container">
+        <header>
+            <a href="menu.html">⬅ Volver al Menú</a>
+            <h1>Gestión de Clientes</h1>
+        </header>
+
+        <section class="form-section">
+            <h2 id="form-title">Registrar Nuevo Cliente</h2>
+            <form id="clienteForm">
+                <input type="hidden" id="clienteId">
+                <input type="text" id="nombre_completo" placeholder="Nombre Completo" required>
+                <input type="email" id="correo" placeholder="Correo Electrónico" required>
+                <input type="text" id="telefono" placeholder="Teléfono/Celular">
+                <div class="password-group">
+                    <input type="password" id="password" placeholder="Contraseña de Acceso" required>
+                    <small>Esta será la clave para que el cliente inicie sesión.</small>
+                </div>
+                <button type="submit" id="btn-guardar">Guardar Cliente</button>
+                <button type="button" id="btn-cancelar" style="display:none;" onclick="resetForm()">Cancelar</button>
+            </form>
+        </section>
+
+        <section class="table-section">
+            <h2>Lista de Clientes</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Correo</th>
+                        <th>Teléfono</th>
+                        <th>Contraseña</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaClientes">
+                    </tbody>
+            </table>
+        </section>
+    </div>
+    <script src="clientes.js"></script>
+</body>
+</html>

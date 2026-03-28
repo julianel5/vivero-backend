@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Menú Principal - Vivero</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="menu-container">
+        <header>
+            <h1>Panel de Control</h1>
+            <p>Bienvenido, <span id="userNameDisplay"></span> (<span id="userRoleDisplay"></span>)</p>
+        </header>
+
+        <nav class="grid-menu">
+            <a href="plantas.html" class="menu-card">
+                <div class="icon">🌿</div>
+                <h3>Inventario de Plantas</h3>
+                <p>Gestionar catálogo y stock</p>
+            </a>
+
+            <a href="clientes.html" class="menu-card">
+                <div class="icon">👥</div>
+                <h3>Gestión de Clientes</h3>
+                <p>Base de datos de compradores</p>
+            </a>
+
+            <a href="proveedores.html" class="menu-card" id="btn-proveedores">
+                <div class="icon">🚚</div>
+                <h3>Proveedores</h3>
+                <p>Contactos de suministros</p>
+            </a>
+
+            <a href="pedidos.html" class="menu-card">
+                <div class="icon">🛒</div>
+                <h3>Pedidos y Ventas</h3>
+                <p>Registro de transacciones</p>
+            </a>
+        </nav>
+
+        <button onclick="logout()" class="btn-logout">Cerrar Sesión</button>
+    </div>
+
+    <script>
+        // 1. Verificar si el usuario está logueado
+        const role = localStorage.getItem('userRole');
+        const name = localStorage.getItem('userName');
+
+        if (!role) {
+            window.location.href = 'index.html';
+        }
+
+        // 2. Mostrar datos en pantalla
+        document.getElementById('userNameDisplay').textContent = name;
+        document.getElementById('userRoleDisplay').textContent = role;
+
+        // 3. RESTRICCIÓN DE VISTA POR ROL
+        if (role === 'Cliente') {
+            // Ocultamos las tarjetas que un cliente no debe ver
+            document.querySelectorAll('.menu-card').forEach(card => {
+                // Si el enlace NO es pedidos.html, lo ocultamos
+                if (!card.getAttribute('href').includes('pedidos.html')) {
+                    card.style.display = 'none';
+                }
+            });
+            
+            // Cambiamos el título para el cliente
+            document.querySelector('h1').textContent = "Panel de Cliente";
+        }
+
+        function logout() {
+            localStorage.clear();
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
